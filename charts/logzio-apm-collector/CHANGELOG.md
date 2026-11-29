@@ -2,7 +2,7 @@
 
 <!-- next version -->
 ## 2.1.1
-- Add span metrics dimension `cloud.account.id`.
+- Add span metrics dimension `cloud.account.id`, so dashboards can match span metrics to CloudWatch data for the same AWS account and region.
 
 ## 2.1.0
 - Add span metrics dimensions `db.system.name`, `db.name`, `db.namespace`, `rpc.service` and `rpc.system`.
