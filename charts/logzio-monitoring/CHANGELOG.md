@@ -10,6 +10,11 @@
   - Mask sensitive env var values and Secrets deleted while the watch was down.
   - Batch logs and set `@timestamp` to the time of the event.
   - Add `debug`, `sensitiveEnvNames`, `maskingHashKeySecret` and `envVars` settings.
+- Upgrade `logzio-apm-collector` chart to `2.1.1`
+  - Add span metrics dimensions `db.system.name`, `db.name`, `db.namespace`, `rpc.service`, `rpc.system` and `cloud.account.id`.
+  - Add `transform/semconv` processor: when a span has only the new attribute name, copy it to the old one (`db.system.name` >> `db.system`, `db.namespace` >> `db.name`, `http.request.method` >> `http.method`, `http.response.status_code` >> `http.status_code`).
+  - Service Graph names calls to services that don't send their own spans (AWS SDK, external HTTP, queues) instead of leaving them unnamed. Set via `virtual_node_peer_attributes`; database nodes keep being named after the database.
+  - Service Graph now follows `spm.enabled` by default. `serviceGraph.enabled` defaults to empty; set it to `false` to keep it off with SPM on.
 
 ## 8.1.0
 - Upgrade `logzio-k8s-telemetry` chart to `7.1.0`

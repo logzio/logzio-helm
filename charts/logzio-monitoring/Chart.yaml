@@ -32,7 +32,7 @@ dependencies:
     repository: "https://logzio.github.io/logzio-helm/"
     condition: logs.enabled
   - name: logzio-apm-collector
-    version: "2.0.0"
+    version: "2.1.1"
     repository: "https://logzio.github.io/logzio-helm/"
     condition: logzio-apm-collector.enabled
   - name: obi
