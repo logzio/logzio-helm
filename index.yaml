@@ -5259,6 +5259,57 @@ entries:
     version: 1.0.0
   logzio-monitoring:
   - apiVersion: v2
+    created: "2026-11-29T08:57:14.535462874Z"
+    dependencies:
+    - condition: logs.enabled
+      name: logzio-fluentd
+      repository: https://logzio.github.io/logzio-helm/
+      version: 1.0.2
+    - condition: logzio-k8s-telemetry.metrics.enabled
+      name: logzio-k8s-telemetry
+      repository: https://logzio.github.io/logzio-helm/
+      version: 7.1.0
+    - condition: securityReport.enabled
+      name: logzio-trivy
+      repository: https://logzio.github.io/logzio-helm/
+      version: 1.2.0
+    - condition: finops.enabled
+      name: opencost
+      repository: https://opencost.github.io/opencost-helm-chart
+      version: 1.3.0
+    - condition: deployEvents.enabled
+      name: logzio-k8s-events
+      repository: https://logzio.github.io/logzio-helm/
+      version: 3.0.0
+    - condition: logs.enabled
+      name: logzio-logs-collector
+      repository: https://logzio.github.io/logzio-helm/
+      version: 3.0.0
+    - condition: logzio-apm-collector.enabled
+      name: logzio-apm-collector
+      repository: https://logzio.github.io/logzio-helm/
+      version: 2.1.1
+    - condition: obi.enabled
+      name: obi
+      repository: https://logzio.github.io/logzio-helm/
+      version: 1.0.5
+    - alias: otel-operator
+      condition: otel-operator.enabled
+      name: opentelemetry-operator
+      repository: https://open-telemetry.github.io/opentelemetry-helm-charts
+      version: ~0.128.0
+    description: logzio-monitoring allows you to ship logs, metrics, traces and security
+      reports from your Kubernetes cluster using the OpenTelemetry collector for metrics
+      and traces, Fluentd for logs, and Trivy for security reports.
+    digest: 213e18eebe1fc397231f9ddb7d88469376efb65a88bebd25fd3087d283b9d83b
+    name: logzio-monitoring
+    sources:
+    - https://github.com/logzio/logzio-helm
+    type: application
+    urls:
+    - https://github.com/logzio/logzio-helm/releases/download/logzio-monitoring-8.2.0/logzio-monitoring-8.2.0.tgz
+    version: 8.2.0
+  - apiVersion: v2
     created: "2026-11-18T09:41:35.642625294Z"
     dependencies:
     - condition: logs.enabled
@@ -11949,4 +12000,4 @@ entries:
     urls:
     - https://logzio.github.io/logzio-helm/prometheus-alerts-migrator-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-26T13:07:31.679839869Z"
+generated: "2026-11-29T08:57:14.536154495Z"
