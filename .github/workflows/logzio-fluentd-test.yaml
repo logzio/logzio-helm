@@ -79,6 +79,12 @@ jobs:
           go get go.uber.org/zap
           go test -v ./tests/fluentd_logs_e2e_test.go ./tests/common.go
 
+      - name: Print fluentd logs on failure
+        if: failure()
+        run: |
+          kubectl get pods -A -o wide
+          kubectl logs daemonset/logzio-fluentd -c fluentd --tail=500 | sed -E 's/token=[^&" ]+/token=REDACTED/g'
+
       - name: Cleanup Environment
         run: |
           helm uninstall logzio-fluentd
