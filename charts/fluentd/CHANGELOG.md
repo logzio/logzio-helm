@@ -1,6 +1,10 @@
 # Changes by Version
 
 <!-- next version -->
+## 1.1.0
+- Upgrade docker image to `1.6.0`.
+  - Upgrade fluentd to `1.20.1` with Ruby `3.4.13`.
+
 ## 1.0.2
 - Add support for `global.tolerations`
 
