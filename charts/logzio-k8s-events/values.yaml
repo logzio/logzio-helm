@@ -6,7 +6,7 @@
 image:
   repository: logzio/logzio-k8s-events
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "1.0.0"
+  tag: "1.1.0"
 
 k8sApp: logzio-k8s-events
 
@@ -55,6 +55,25 @@ resources:
     cpu: 100m
     memory: 200Mi
 terminationGracePeriodSeconds: 30
+
+# Port of the /healthz endpoint, which returns 200 once every informer cache synced and 503 before
+healthPort: 8080
+
+# Restarts the container if its caches have not synced within periodSeconds * failureThreshold.
+# Keep it above the initial sync time of your cluster, as each restart lists every watched resource again
+startupProbe:
+  httpGet:
+    path: /healthz
+    port: health
+  periodSeconds: 10
+  failureThreshold: 18
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: health
+  periodSeconds: 30
+  failureThreshold: 3
 
 # Print each full event to the container's stdout. By default only a one-line summary is printed
 debug: false

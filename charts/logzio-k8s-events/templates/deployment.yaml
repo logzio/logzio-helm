@@ -34,8 +34,20 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         {{- $debug := eq (toString .Values.debug) "true" }}
         {{- $hashKeySecret := .Values.maskingHashKeySecret | default dict }}
-        {{- if (or .Values.secret.name .Values.envVars $debug .Values.sensitiveEnvNames $hashKeySecret.name) }}
+          ports:
+            - name: health
+              containerPort: {{ .Values.healthPort }}
+          {{- with .Values.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           env:
+            - name: HEALTH_PORT
+              value: {{ .Values.healthPort | quote }}
           {{- range .Values.envVars }}
             - name: {{ .name | quote }}
             {{- if and (hasKey . "value") (not (kindIs "invalid" .value)) }}
@@ -81,9 +93,8 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.secret.name }}
-                  key: env-id     
+                  key: env-id
           {{- end }}
-        {{- end }}
         {{$resources := .Values.resources }}
         {{- with $resources }}
           resources:
