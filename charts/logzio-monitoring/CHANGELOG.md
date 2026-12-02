@@ -1,6 +1,23 @@
 # Changes by Version
 
 <!-- next version -->
+## 8.3.0
+- Upgrade `logzio-fluentd` chart to `1.1.0`
+  - Upgrade docker image to `1.6.1`.
+    - Upgrade `fluent-plugin-logzio` to `0.2.3`.
+    - Upgrade fluentd to `1.20.1` with Ruby `3.4.13`.
+- Upgrade `logzio-k8s-events` chart to `3.1.0`
+  - Upgrade `logzio-k8s-events` to `v1.1.0`
+    - Look up related resources in indexed informer caches instead of listing the cluster on every event.
+    - Report the related resources of deleted objects.
+    - Count `envFrom` and `imagePullSecrets` as references to ConfigMaps and Secrets.
+    - Hold events until all caches are synced, so their related resources are complete.
+    - Cache only the fields of Pods needed to find related workloads.
+    - Add the `/healthz` endpoint on `HEALTH_PORT`, healthy once every informer cache synced.
+    - Upgrade `k8s.io/client-go` to `v0.37.3`.
+  - Add a startup probe and a liveness probe on `/healthz`, so a container whose caches never sync is restarted.
+  - Add `healthPort`, `startupProbe` and `livenessProbe` values.
+
 ## 8.2.0
 - Upgrade `logzio-k8s-events` chart to `3.0.0`
   - **Breaking changes:**
