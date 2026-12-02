@@ -75,6 +75,10 @@ jobs:
           kubectl get deployment logzio-k8s-events -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="MASKING_HASH_KEY")].valueFrom.secretKeyRef.name}' | grep -qx 'k8s-events-hash-key'
           kubectl get deployment logzio-k8s-events -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="EXTRA_BOOL")].value}' | grep -qx 'true'
           kubectl get deployment logzio-k8s-events -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="POD_NAME")].valueFrom.fieldRef.fieldPath}' | grep -qx 'metadata.name'
+          kubectl get deployment logzio-k8s-events -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="HEALTH_PORT")].value}' | grep -qx '8080'
+          kubectl get deployment logzio-k8s-events -o jsonpath='{.spec.template.spec.containers[0].startupProbe.httpGet.path}' | grep -qx '/healthz'
+          kubectl get deployment logzio-k8s-events -o jsonpath='{.spec.template.spec.containers[0].livenessProbe.httpGet.path}' | grep -qx '/healthz'
+          kubectl get pods -l k8s-app=logzio-k8s-events -o jsonpath='{.items[0].status.containerStatuses[0].started}' | grep -qx 'true'
 
       - name: Create and update test resources
         run: |

@@ -1,6 +1,18 @@
 # Changes by Version
 
 <!-- next version -->
+## 3.1.0
+- Upgrade `logzio-k8s-events` to `v1.1.0`
+  - Look up related resources in indexed informer caches instead of listing the cluster on every event.
+  - Report the related resources of deleted objects.
+  - Count `envFrom` and `imagePullSecrets` as references to ConfigMaps and Secrets.
+  - Hold events until all caches are synced, so their related resources are complete.
+  - Cache only the fields of Pods needed to find related workloads.
+  - Add the `/healthz` endpoint on `HEALTH_PORT`, healthy once every informer cache synced.
+  - Upgrade `k8s.io/client-go` to `v0.37.3`.
+- Add a startup probe and a liveness probe on `/healthz`, so a container whose caches never sync is restarted.
+- Add `healthPort`, `startupProbe` and `livenessProbe` values.
+
 ## 3.0.0
 - Upgrade `logzio-k8s-events` to `v1.0.0`
   - **Breaking changes:**

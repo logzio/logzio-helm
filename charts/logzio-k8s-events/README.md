@@ -62,6 +62,9 @@ logzio-k8s-events logzio-helm/logzio-k8s-events
 | `sensitiveEnvNames` | Regex of additional env var names whose values are hashed, e.g. `internal_id\|^ssn$`. It extends the built-in pattern (`password`, `secret`, `token`, `api_key`, ...). | |
 | `maskingHashKeySecret.name` | Name of a Secret holding the key for hashing sensitive values. Set it to keep hashes comparable across restarts. | Random key on each container start |
 | `maskingHashKeySecret.key` | The entry in that Secret holding the hash key. Only used if `maskingHashKeySecret.name` is set. | `masking-hash-key` |
+| `healthPort` | Port of the `/healthz` endpoint, which returns `200` once every informer cache synced and `503` before. | `8080` |
+| `startupProbe` | Restarts the container if its caches have not synced within `periodSeconds` * `failureThreshold`. Keep it above the initial sync time of your cluster, as each restart lists every watched resource again. Set to `null` to disable. | `/healthz` every `10s`, `18` failures |
+| `livenessProbe` | Restarts the container if `/healthz` stops responding after the caches synced. Set to `null` to disable. | `/healthz` every `30s`, `3` failures |
 
 For example, to keep hashes comparable across restarts:
 
