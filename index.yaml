@@ -1525,6 +1525,20 @@ entries:
     version: 0.0.1
   logzio-k8s-events:
   - apiVersion: v2
+    appVersion: 1.1.0
+    created: "2026-12-02T12:29:43.019061667Z"
+    description: A Helm chart for shipping Kubernetes deployments event information
+      logs to Logz.io.
+    digest: b5405bde9eef48e838253ccedaa098e9c4dea6c2759db8374c164eb274c43318
+    keywords:
+    - logging
+    - k8s
+    - kubernetes
+    name: logzio-k8s-events
+    urls:
+    - https://github.com/logzio/logzio-helm/releases/download/logzio-k8s-events-3.1.0/logzio-k8s-events-3.1.0.tgz
+    version: 3.1.0
+  - apiVersion: v2
     appVersion: 1.0.0
     created: "2026-11-23T09:31:17.131956825Z"
     description: A Helm chart for shipping Kubernetes deployments event information
@@ -12012,4 +12026,4 @@ entries:
     urls:
     - https://logzio.github.io/logzio-helm/prometheus-alerts-migrator-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-02T11:50:25.587327733Z"
+generated: "2026-12-02T12:29:43.019733141Z"
