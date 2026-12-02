@@ -703,6 +703,18 @@ entries:
     version: 0.0.1
   logzio-fluentd:
   - apiVersion: v2
+    appVersion: 1.6.1
+    created: "2026-12-02T11:50:25.586587522Z"
+    description: A Helm chart for shipping Kubernetes logs via Fluentd.
+    digest: eb892dd645eabbd89b4a5f916e039e9bb4cb6dac0728edbf33ef3c21e7a7b901
+    keywords:
+    - logging
+    - fluentd
+    name: logzio-fluentd
+    urls:
+    - https://github.com/logzio/logzio-helm/releases/download/logzio-fluentd-1.1.0/logzio-fluentd-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
     appVersion: 1.5.6
     created: "2025-04-09T16:16:12.633875605Z"
     description: A Helm chart for shipping Kubernetes logs via Fluentd.
@@ -12000,4 +12012,4 @@ entries:
     urls:
     - https://logzio.github.io/logzio-helm/prometheus-alerts-migrator-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-29T08:57:14.536154495Z"
+generated: "2026-12-02T11:50:25.587327733Z"
