@@ -1,6 +1,11 @@
 # Changes by Version
 
 <!-- next version -->
+## 1.1.0
+- Upgrade docker image to `1.6.1`.
+  - Upgrade `fluent-plugin-logzio` to `0.2.3`.
+  - Upgrade fluentd to `1.20.1` with Ruby `3.4.13`.
+
 ## 1.0.2
 - Add support for `global.tolerations`
 
