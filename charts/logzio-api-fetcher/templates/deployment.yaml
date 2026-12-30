@@ -29,8 +29,16 @@ spec:
       {{- end }}
       volumes:
         - name: config-volume
+          {{- if .Values.existingSecret.name }}
+          secret:
+            secretName: {{ .Values.existingSecret.name }}
+            items:
+              - key: {{ .Values.existingSecret.key | default "config.yaml" }}
+                path: config.yaml
+          {{- else }}
           configMap:
             name: {{ .Release.Name }}-config
+          {{- end }}
         - name: data-volume
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-pvc
