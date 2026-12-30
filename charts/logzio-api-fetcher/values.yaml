@@ -32,6 +32,13 @@ config: |
       additional_fields:
         type: cloudflare
 
+# Use an existing Secret for the full config.yaml instead of `config` above.
+# Keeps tokens out of the ConfigMap and Helm values (e.g. a Secret managed by
+# External Secrets, Sealed Secrets, Infisical or Vault). When `name` is set,
+# `config` is ignored and no ConfigMap is created.
+existingSecret:
+  name: ""
+  key: config.yaml
 
 persistentVolume:
   enabled: true

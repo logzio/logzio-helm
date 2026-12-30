@@ -31,6 +31,19 @@ This Helm chart deploys the Logz.io API Fetcher to collect data from Auth/OAuth 
 
 Edit the configuration in `values.config`. There are 2 sections of the configuration:
 
+> [!TIP]
+> To keep tokens out of the ConfigMap and your values file, store the whole `config.yaml` in a Kubernetes Secret and point the chart at it. `values.config` is then ignored and no ConfigMap is created.
+>
+> ```bash
+> kubectl create secret generic logzio-api-fetcher-config --from-file=config.yaml=./config.yaml
+> helm install logzio-api-fetcher logzio-helm/logzio-api-fetcher --set existingSecret.name=logzio-api-fetcher-config
+> ```
+>
+> | Parameter | Description | Default |
+> | --- | --- | --- |
+> | `existingSecret.name` | Name of an existing Secret holding the full fetcher configuration. | `""` |
+> | `existingSecret.key` | Key in the Secret that holds the configuration. | `config.yaml` |
+
 ### Logz.io output
 
 | Parameter Name | Description | Required/Optional | Default |
@@ -436,6 +449,8 @@ apis:
 ```
 
 ## Changelog:
+- **1.4.0**:
+  - Add `existingSecret` to load the configuration from an existing Secret instead of a ConfigMap.
 - **1.3.0**:
   - Update `logzio-api-fetcher` image from `2.0.0` -> `2.1.2`
     - Add Cisco XDR support.
